@@ -1,29 +1,36 @@
+int find(vector<int>& f) {
+    int maxc = 0;
+
+    for(int i = 0; i < 256; i++) {
+        maxc = max(maxc, f[i]);
+    }
+    return maxc;
+}
+
 class Solution {
 public:
     int characterReplacement(string s, int k) {
-        int l = 0, r = 0;
-        int maxlen = 0;
-        int maxf = 0;
-        int hash[26] = {0};
+        vector<int> f(256, 0);
+        int low = 0;
+        int res = 0;
 
-        int n = s.size();
+        for(int high = 0; high < s.size(); high++) {
+            f[s[high]]++;
 
-        while (r < n) {
+            int len = high - low + 1;
+            int maxcnt = find(f);
+            int diff = len - maxcnt;
 
-            hash[s[r] - 'A']++;
+            while(diff > k) {
+                f[s[low]]--;
+                low++;
 
-            maxf = max(maxf, hash[s[r] - 'A']);
-
-            while ((r - l + 1) - maxf > k) {
-                hash[s[l] - 'A']--;
-                l++;
+                len = high - low + 1;
+                maxcnt = find(f);
+                diff = len - maxcnt;
             }
-
-            maxlen = max(maxlen, r - l + 1);
-
-            r++;
+            res = max(res, len);
         }
-
-        return maxlen;
+        return res;
     }
 };
