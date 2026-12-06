@@ -1,34 +1,23 @@
-/**
- * Definition for singly-linked list.
- * struct ListNode {
- *     int val;
- *     ListNode *next;
- *     ListNode(int x) : val(x), next(NULL) {}
- * };
- */
+
 class Solution {
 public:
-    bool hasCycle(ListNode *head) {
-        // Initialize a pointer at head
-        ListNode* temp = head;
+    bool hasCycle(ListNode* head) {
 
-        // Create a map to keep track of visited nodes
-        unordered_map<ListNode*, int> nodeMap;
+        if (head == nullptr || head->next == nullptr)
+            return false;
 
-        // Traverse the linked list
-        while (temp != nullptr) {
-            // If node already exists in map, loop detected
-            if (nodeMap.find(temp) != nodeMap.end()) {
+        ListNode* slow = head;
+        ListNode* fast = head;
+
+        while (fast != nullptr && fast->next != nullptr) {
+
+            slow = slow->next;
+            fast = fast->next->next;
+
+            if (slow == fast)
                 return true;
-            }
-            // Store the current node in the map
-            nodeMap[temp] = 1;
-
-            // Move to the next node
-            temp = temp->next;
         }
 
-        // If traversal completes, no loop detected
         return false;
     }
 };
