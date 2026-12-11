@@ -1,22 +1,23 @@
 class Solution {
 public:
     int subarraySum(vector<int>& nums, int k) {
-        unordered_map<int,int> mp;
-        int result=0;
-        int cumSum=0;
 
-        mp.insert({0,1});
+        unordered_map<int, int> mp;
 
-        for(int i=0;i<nums.size();i++){
-            cumSum += nums[i];
+        int sum = 0;
+        int ans = 0;
 
-            if(mp.find(cumSum-k) != mp.end()){
-                result += mp[cumSum-k];
-            }
+        mp[0] = 1;
 
-            mp[cumSum]++;
+        for(int i = 0; i < nums.size(); i++) {
+
+            sum += nums[i];
+
+            ans += mp[sum - k];
+
+            mp[sum]++;
         }
 
-        return result;
+        return ans;
     }
 };
