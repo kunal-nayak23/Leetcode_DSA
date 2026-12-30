@@ -5,28 +5,14 @@ public:
         int m=matrix[0].size();// no. of columns
 
         int low=0;
-        int high=n-1;
-
-        int row=0;
-        // we will keep colums constant and iterate on row
-        while(low<=high){
-            int guess=low + (high-low)/2;
-            // last occurence
-            if(matrix[guess][0]<=target){
-                row=guess;
-                low=guess+1;
-            }
-            else{
-                high=guess-1;
-            }
-        }
-        // iterate through that particular row now which we found
-        low=0; high=m-1;
+        int high=m*n-1;
         while(low<=high){
             int guess=low+(high-low)/2;
-            if(matrix[row][guess]==target) return true;
+            int row=guess / m;
+            int column=guess % m;
+            if(matrix[row][column]==target) return true;
 
-            if(matrix[row][guess]<=target){
+            if(matrix[row][column]<=target){
                 low=guess+1;
             }
             else{
